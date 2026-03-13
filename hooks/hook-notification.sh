@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Claude Code hook: Interaction needed
 
-source "$HOME/.claude/hook-helper.sh"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/hook-helper.sh"
 
 # Read input
 hook_read_input

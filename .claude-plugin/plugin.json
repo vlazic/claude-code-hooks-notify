@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-hooks-notify",
+  "version": "1.0.0",
+  "description": "Sound alerts, desktop notifications, and text-to-speech for Claude Code events",
+  "author": {
+    "name": "Vladimir Lazic",
+    "url": "https://github.com/vlazic"
+  },
+  "repository": "https://github.com/vlazic/claude-code-hooks-notify",
+  "license": "MIT"
+}

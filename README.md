@@ -12,45 +12,22 @@ Sound alerts, desktop notifications, and text-to-speech for Claude Code events �
   - `Notification` — permission prompt or waiting for input
   - `SubagentStop` — a subagent/task completed
 
-## Quick Install
+## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/claude-code-hooks-notify.git
-cd claude-code-hooks-notify
-./install.sh
+claude plugin install https://github.com/vlazic/claude-code-hooks-notify
 ```
 
-The installer will:
-1. Copy hook scripts to `~/.claude/`
-2. Merge hook configuration into `~/.claude/settings.json` (with backup)
-3. Check for required/optional dependencies
-
-## Prerequisites
-
-### Required
-
-- [jq](https://jqlang.github.io/jq/) — JSON processing (used by installer and hooks)
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code)
-
-### Linux
-
-| Package | Purpose | Install |
-|---------|---------|---------|
-| `pulseaudio-utils` | Sound playback (paplay) | `sudo apt install pulseaudio-utils` |
-| `libnotify-bin` | Desktop notifications | `sudo apt install libnotify-bin` |
-| `espeak` | Free local TTS | `sudo apt install espeak` |
-| `mpv` | OpenAI TTS playback | `sudo apt install mpv` |
-| `curl` | OpenAI TTS API calls | `sudo apt install curl` |
-
-### macOS
-
-Native tools are used automatically: `afplay`, `osascript`, `say`.
-
-For OpenAI TTS: install `mpv` via `brew install mpv`.
+That's it. Claude Code handles the rest automatically.
 
 ## Configuration
 
-After installation, edit `~/.claude/hook-helper.sh` to customize behavior:
+Set these environment variables in your shell profile (`~/.bashrc` or `~/.zshrc`):
+
+```bash
+# Required for OpenAI TTS
+export OPENAI_API_KEY="sk-..."
+```
 
 ### Feature Flags
 
@@ -68,12 +45,6 @@ After installation, edit `~/.claude/hook-helper.sh` to customize behavior:
 | `HOOK_OPENAI_MODEL` | `tts-1` | Model (`tts-1` or `tts-1-hd`) |
 | `HOOK_OPENAI_VOICE` | `alloy` | Voice: alloy, echo, fable, onyx, nova, shimmer |
 
-Set your API key in your shell profile (`~/.bashrc` or `~/.zshrc`):
-
-```bash
-export OPENAI_API_KEY="sk-..."
-```
-
 ### Espeak Settings
 
 | Variable | Default | Description |
@@ -81,11 +52,32 @@ export OPENAI_API_KEY="sk-..."
 | `HOOK_ESPEAK_VOICE` | `en-us` | Voice/language |
 | `HOOK_ESPEAK_SPEED` | `200` | Words per minute |
 
-All settings can also be overridden via environment variables without editing the file.
+## Prerequisites
+
+### Required
+
+- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code)
+- [jq](https://jqlang.github.io/jq/) — JSON processing
+
+### Linux
+
+| Package | Purpose | Install |
+|---------|---------|---------|
+| `pulseaudio-utils` | Sound playback (paplay) | `sudo apt install pulseaudio-utils` |
+| `libnotify-bin` | Desktop notifications | `sudo apt install libnotify-bin` |
+| `espeak` | Free local TTS | `sudo apt install espeak` |
+| `mpv` | OpenAI TTS playback | `sudo apt install mpv` |
+| `curl` | OpenAI TTS API calls | `sudo apt install curl` |
+
+### macOS
+
+Native tools are used automatically: `afplay`, `osascript`, `say`.
+
+For OpenAI TTS: install `mpv` via `brew install mpv`.
 
 ## How It Works
 
-[Claude Code hooks](https://docs.anthropic.com/en/docs/claude-code/hooks) run shell commands in response to lifecycle events. This project installs three hook scripts that Claude Code calls automatically:
+This is a [Claude Code plugin](https://code.claude.com/docs/en/plugins) that registers three [hooks](https://code.claude.com/docs/en/hooks) for lifecycle events:
 
 1. **hook-stop.sh** — plays a completion sound and says "Done in [project]"
 2. **hook-notification.sh** — plays an alert sound and announces what's needed (permission, input)
@@ -108,14 +100,21 @@ Claude Code passes JSON on stdin to each hook:
 }
 ```
 
-## Uninstall
+## Managing the Plugin
 
 ```bash
-cd claude-code-hooks-notify
-./uninstall.sh
-```
+# Disable without removing
+claude plugin disable claude-code-hooks-notify
 
-This removes the hook scripts and cleans up `settings.json` (with backup).
+# Re-enable
+claude plugin enable claude-code-hooks-notify
+
+# Update to latest version
+claude plugin update claude-code-hooks-notify
+
+# Uninstall
+claude plugin uninstall claude-code-hooks-notify
+```
 
 ## License
 
