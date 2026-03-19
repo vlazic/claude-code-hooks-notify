@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/hook-stop.sh"
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook-stop.js\""
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/hook-notification.sh"
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook-notification.js\""
           }
         ]
       }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/hook-subagent-stop.sh"
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/hook-subagent-stop.js\""
           }
         ]
       }
